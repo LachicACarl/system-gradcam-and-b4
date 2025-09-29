@@ -1,0 +1,50 @@
+"""
+IMPORTANT: Model Training Required
+
+Your GradCAM system is ready, but you need to train your model first!
+
+Steps to complete:
+
+1. PREPARE YOUR DATA:
+   - Collect your dataset (10 classes based on your model)
+   - Organize into train/validation folders
+   - Each class should be in its own subfolder
+
+2. TRAIN THE MODEL:
+   - Use model_definition.py as your base
+   - Compile the model with optimizer and loss function
+   - Train on your dataset
+   - Save the trained weights
+
+3. EXAMPLE TRAINING CODE:
+   ```python
+   # In model_definition.py, add:
+   final_model.compile(
+       optimizer='adam',
+       loss='categorical_crossentropy',
+       metrics=['accuracy']
+   )
+   
+   # Train your model
+   history = final_model.fit(
+       train_data,
+       epochs=10,
+       validation_data=val_data
+   )
+   
+   # Save the trained model
+   final_model.save_weights('trained_model_weights.h5')
+   ```
+
+4. LOAD WEIGHTS FOR INFERENCE:
+   ```python
+   # In api_server.py, add before using the model:
+   final_model.load_weights('trained_model_weights.h5')
+   ```
+
+5. UPDATE CLASS NAMES:
+   - Replace the placeholder class names in api_server.py
+   - Use your actual class names for predictions
+
+WITHOUT TRAINED WEIGHTS, YOUR MODEL WILL GIVE RANDOM PREDICTIONS!
+"""
